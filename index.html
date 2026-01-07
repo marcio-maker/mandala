@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sacred Geometry - Stage 10 Metatron</title>
+    <style>
+        :root {
+            --bg: #010103;
+            --s1: #ffaa00; --s2: #ff3366; --s3: #00f2ff; --s4: #ffea00;
+            --s5: #ff00ff; --s6: #00ff41; --s7: #7700ff; --s8: #ff4400; 
+            --s9: #ffffff; --s10: #00e1ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--bg); height: 100vh; width: 100vw; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+        .state-radio { display: none; }
+
+        /* --- 1. OBJETO: CONTAINER --- */
+        .sanctum {
+            position: relative;
+            width: 95vmin; height: 95vmin;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        /* --- GATILHOS --- */
+        .trigger {
+            position: absolute; inset: 0; border-radius: 50%;
+            z-index: 100; cursor: pointer; display: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #st1:checked ~ .sanctum .trigger[for="st2"], #st2:checked ~ .sanctum .trigger[for="st3"],
+        #st3:checked ~ .sanctum .trigger[for="st4"], #st4:checked ~ .sanctum .trigger[for="st5"],
+        #st5:checked ~ .sanctum .trigger[for="st6"], #st6:checked ~ .sanctum .trigger[for="st7"],
+        #st7:checked ~ .sanctum .trigger[for="st8"], #st8:checked ~ .sanctum .trigger[for="st9"],
+        #st9:checked ~ .sanctum .trigger[for="st10"], #st10:checked ~ .sanctum .trigger[for="st1"] { display: block; }
+
+        /* --- 2. CONFIGURAÇÃO DOS 10 ESTADOS --- */
+        #st1:checked ~ .sanctum  { --c: var(--s1);  --size: 10vmin; --b: 5vmin;   --gap: -14vmin; --dur: 30s;   --blur: 0px; --geo-op: 0.1; }
+        #st2:checked ~ .sanctum  { --c: var(--s2);  --size: 18vmin; --b: 3.5vmin; --gap: -18vmin; --dur: 15s;   --blur: 0px; --geo-op: 0.2; }
+        #st3:checked ~ .sanctum  { --c: var(--s3);  --size: 26vmin; --b: 2.5vmin; --gap: -22vmin; --dur: 8s;    --blur: 0px; --geo-op: 0.3; }
+        #st4:checked ~ .sanctum  { --c: var(--s4);  --size: 34vmin; --b: 1.8vmin; --gap: -26vmin; --dur: 4s;    --blur: 0px; --geo-op: 0.4; }
+        #st5:checked ~ .sanctum  { --c: var(--s5);  --size: 42vmin; --b: 1.2vmin; --gap: -30vmin; --dur: 2s;    --blur: 0.5px; --geo-op: 0.5; }
+        #st6:checked ~ .sanctum  { --c: var(--s6);  --size: 52vmin; --b: 0.8vmin; --gap: -34vmin; --dur: 1s;    --blur: 1px; --geo-op: 0.6; }
+        #st7:checked ~ .sanctum  { --c: var(--s7);  --size: 64vmin; --b: 0.6vmin; --gap: -38vmin; --dur: 0.5s;  --blur: 2px; --geo-op: 0.7; }
+        #st8:checked ~ .sanctum  { --c: var(--s8);  --size: 76vmin; --b: 0.4vmin; --gap: -42vmin; --dur: 0.2s;  --blur: 4px; --geo-op: 0.8; }
+        #st9:checked ~ .sanctum  { --c: var(--s9);  --size: 86vmin; --b: 0.2vmin; --gap: -45vmin; --dur: 0.1s;  --blur: 6px; --geo-op: 0.9; }
+        #st10:checked ~ .sanctum { --c: var(--s10); --size: 96vmin; --b: 0.1vmin; --gap: -48vmin; --dur: 0.05s; --blur: 12px; --geo-op: 1.0; }
+
+        /* --- 3. GEOMETRIA AVANÇADA --- */
+        
+        /* Vessel: Hexágonos de Metatron */
+        .vessel {
+            position: absolute; width: var(--size); height: var(--size);
+            border: 1px solid var(--c); opacity: var(--geo-op);
+            transition: all 0.6s ease;
+            animation: rotate var(--dur) linear infinite;
+        }
+        .vessel.triangle { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); border-width: 2px; }
+        .vessel.hex { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
+
+        .layer {
+            position: absolute; inset: 0; display: flex; justify-content: center; align-items: center;
+            animation: rotate var(--dur) linear infinite;
+            filter: blur(var(--blur));
+        }
+        .rev { animation-direction: reverse; animation-duration: calc(var(--dur) * 1.5); }
+
+        .petal {
+            position: absolute; width: 20vmin; height: 20vmin;
+            border: 1.5px solid var(--c); border-radius: 0 100% 0 100%;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: drop-shadow(0 0 10px var(--c));
+            transform: rotate(var(--r)) translateY(var(--gap));
+        }
+
+        .center-core {
+            position: absolute; width: var(--size); height: var(--size);
+            border: var(--b) solid var(--c); border-radius: 50%;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 50px var(--c), inset 0 0 20px var(--c);
+            z-index: 10;
+        }
+
+        @keyframes rotate { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <input type="radio" id="st1" name="m" class="state-radio" checked>
+    <input type="radio" id="st2" name="m" class="state-radio">
+    <input type="radio" id="st3" name="m" class="state-radio">
+    <input type="radio" id="st4" name="m" class="state-radio">
+    <input type="radio" id="st5" name="m" class="state-radio">
+    <input type="radio" id="st6" name="m" class="state-radio">
+    <input type="radio" id="st7" name="m" class="state-radio">
+    <input type="radio" id="st8" name="m" class="state-radio">
+    <input type="radio" id="st9" name="m" class="state-radio">
+    <input type="radio" id="st10" name="m" class="state-radio">
+
+    <div class="sanctum">
+        <label for="st1" class="trigger"></label><label for="st2" class="trigger"></label>
+        <label for="st3" class="trigger"></label><label for="st4" class="trigger"></label>
+        <label for="st5" class="trigger"></label><label for="st6" class="trigger"></label>
+        <label for="st7" class="trigger"></label><label for="st8" class="trigger"></label>
+        <label for="st9" class="trigger"></label><label for="st10" class="trigger"></label>
+
+        <div class="vessel hex" style="transform: rotate(0deg)"></div>
+        <div class="vessel hex" style="transform: rotate(60deg)"></div>
+        <div class="vessel triangle" style="transform: rotate(0deg) scale(1.2)"></div>
+        <div class="vessel triangle" style="transform: rotate(180deg) scale(1.2)"></div>
+
+        <div class="layer">
+            <div class="petal" style="--r: 0deg"></div><div class="petal" style="--r: 30deg"></div>
+            <div class="petal" style="--r: 60deg"></div><div class="petal" style="--r: 90deg"></div>
+            <div class="petal" style="--r: 120deg"></div><div class="petal" style="--r: 150deg"></div>
+            <div class="petal" style="--r: 180deg"></div><div class="petal" style="--r: 210deg"></div>
+            <div class="petal" style="--r: 240deg"></div><div class="petal" style="--r: 270deg"></div>
+            <div class="petal" style="--r: 300deg"></div><div class="petal" style="--r: 330deg"></div>
+        </div>
+
+        <div class="layer rev">
+            <div class="petal" style="--r: 15deg; width: 12vmin; height: 12vmin; border-style: double;"></div>
+            <div class="petal" style="--r: 75deg; width: 12vmin; height: 12vmin; border-style: double;"></div>
+            <div class="petal" style="--r: 135deg; width: 12vmin; height: 12vmin; border-style: double;"></div>
+            <div class="petal" style="--r: 195deg; width: 12vmin; height: 12vmin; border-style: double;"></div>
+            <div class="petal" style="--r: 255deg; width: 12vmin; height: 12vmin; border-style: double;"></div>
+            <div class="petal" style="--r: 315deg; width: 12vmin; height: 12vmin; border-style: double;"></div>
+        </div>
+
+        <div class="center-core"></div>
+    </div>
+
+</body>
+</html>
